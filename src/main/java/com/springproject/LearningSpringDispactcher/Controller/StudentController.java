@@ -4,6 +4,7 @@ import com.springproject.LearningSpringDispactcher.Dto.NewStudentReqDto;
 import com.springproject.LearningSpringDispactcher.Dto.StudentDto;
 import com.springproject.LearningSpringDispactcher.Services.implementation.StudentService;
 import com.springproject.LearningSpringDispactcher.repository.StudentRepo;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -33,7 +34,7 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<StudentDto> postNewStudent(@RequestBody NewStudentReqDto newStudentReqDto)
+    public ResponseEntity<StudentDto> postNewStudent(@RequestBody @Valid NewStudentReqDto newStudentReqDto)
     {
         StudentDto student=studentService.postStudent(newStudentReqDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(student);
